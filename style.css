@@ -1,0 +1,82 @@
+body{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.card{
+    height: auto;
+    min-height: 100px;
+    width: 200px;
+    position: relative;
+    background: #0fd712;
+    padding: 10px;
+    padding-bottom: 15px;
+    border-radius: 0 50px ; 
+    transition: 0.3s ease;   
+    
+}
+.card:hover{
+    box-shadow:5px 5px 0 #424242;
+    border-radius: 25px 0;
+}
+
+
+.text {
+    display: -webkit-box;/*text sınıfına sahip öğeleri başlangıçta gizlemek için*/
+    -webkit-line-clamp: 1;/*text sınıfına sahip öğelerin maksimum satır sayısını ayarlamak için*/
+    line-clamp: 1;/*text sınıfına sahip öğelerin maksimum satır sayısını ayarlamak için, standart olmayan özellik*/
+    -webkit-box-orient: vertical;/*text sınıfına sahip öğelerin dikey olarak sıralanmasını sağlamak için*/
+    overflow: hidden;/*text sınıfına sahip öğelerin taşan kısmını gizlemek için*/
+    margin-top: 20px;/*text sınıfına sahip öğelerin üst kısmına boşluk eklemek için*/
+    font-size: 16px;/*text sınıfına sahip öğelerin yazı boyutunu ayarlamak için*/
+    color: #333;/*text sınıfına sahip öğelerin yazı rengini ayarlamak için*/
+}
+
+#toggle:checked ~ .text {
+    -webkit-line-clamp: unset;/*toggle checkbox işaretlendiğinde text sınıfına sahip öğelerin satır sayısı kısıtlamasını kaldırmak için*/
+    line-clamp: unset;/*toggle checkbox işaretlendiğinde text sınıfına sahip öğelerin satır sayısı kısıtlamasını kaldırmak için, standart olmayan özellik*/
+}
+
+.btnn {
+    display: inline-block;/*btn sınıfına sahip öğeleri satır içi blok düzeneği yapmak için*/
+    padding: 5px 10px;/*btn sınıfına sahip öğelere iç boşluk eklemek için*/
+    background-color: #007BFF;/*btn sınıfına sahip öğelerin arka plan rengini ayarlamak için*/
+    color: #fff;/*btn sınıfına sahip öğelerin yazı rengini ayarlamak için*/
+    border: none;/*btn sınıfına sahip öğelerin kenarlığını kaldırmak için*/
+    border-radius: 5px;/*btn sınıfına sahip öğelerin köşelerini yuvarlamak için*/
+    font-size: 10px;/*btn sınıfına sahip öğelerin yazı boyutunu ayarlamak için*/
+    cursor: pointer;/*btn sınıfına sahip öğelerin üzerine gelindiğinde imlecin değişmesini sağlamak için*/
+    text-decoration: none;/*btn sınıfına sahip öğelerin altını çizmemek için*/
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+}
+
+/* Checkbox gizli */
+#toggle {/*toggle checkbox'un görünmesini engellemek için*/
+    display: none;/*toggle checkbox'un görünmesini engellemek için*/
+}
+/* Başlangıçta sadece open yazısı görünür */
+.close-text {/*close-text sınıfına sahip öğelerin başlangıçta görünmesini sağlamak için*/
+    display: none;/*close-text sınıfına sahip öğelerin başlangıçta gizlenmesini sağlamak için*/
+}
+
+/* Checkbox açıkken yazıyı değiştir */
+#toggle:checked ~ .btnn .open-text {/*toggle checkbox işaretlendiğinde open-text sınıfına sahip öğelerin görünmesini sağlamak için*/
+    display: none;/*toggle checkbox işaretlendiğinde open-text sınıfına sahip öğelerin gizlenmesini sağlamak için*/
+}
+
+#toggle:checked ~ .btnn .close-text {/*toggle checkbox işaretlendiğinde open-text sınıfına sahip öğelerin gizlenmesini sağlamak için*/
+    display: inline;/*toggle checkbox işaretlendiğinde close-text sınıfına sahip öğelerin görünmesini sağlamak için*/
+}
+
+.açılırtexte {
+    margin: 0 50px;/*açılır texte bölümünün çevresine boşluk eklemek için*/
+    padding: 50px;/*açılır texte bölümüne iç boşluk eklemek için*/
+    background-color: #e0e0e0;/*açılır texte bölümünün arka plan rengini ayarlamak için*/
+    margin-top: 0;/*açılır texte bölümünün üst kısmındaki boşluğu kaldırmak için*/
+    display: flex;/*açılır texte bölümünü esnek kutu düzeni yapmak için*/
+    align-items: center;/*açılır texte bölümündeki öğeleri dikey olarak ortalamak için*/
+}
